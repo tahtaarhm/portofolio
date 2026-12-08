@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
+  <script>try{var t=localStorage.getItem("tema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tahta Raja · Portofolio</title>
   <meta name="description" content="Portofolio Tahta Raja Humami Mu In: kehumasan, event management, dan public speaking.">
@@ -16,10 +17,11 @@
 </head>
 <body>
   <a class="skip" href="#baris">Langsung ke daftar pengalaman</a>
+
   <header class="nav" id="nav">
     <a class="logo" href="#beranda" id="logo"></a>
-    <nav aria-label="Saring pengalaman" class="filters" id="filters"></nav>
-    <a class="nav-contact" href="#kontak">Kontak</a>
+    <nav aria-label="Menu bagian halaman" class="filters" id="filters"></nav>
+    <button type="button" class="theme" id="themeBtn"></button>
   </header>
 
   <main id="beranda">
@@ -40,10 +42,9 @@
   </main>
 
   <footer id="kontak" class="foot">
-    <h2>Mari bekerja sama</h2>
+    <h2>Let's Connect</h2>
     <ul class="contacts" id="contactList"></ul>
     <p class="fine"><span id="finePrint"></span> <button type="button" class="linklike" id="editToggle"></button></p>
-    <p class="edit-note" id="editNote" hidden>Mode edit aktif. Buka sebuah kartu, lalu tekan "Tambah foto". Foto yang ditambahkan lewat sini tersimpan di browser ini saja. Agar tampil untuk semua pengunjung, masukkan fotonya ke folder images dan daftarkan di data.js.</p>
   </footer>
 
   <dialog id="modal" aria-labelledby="mTitle"></dialog>
