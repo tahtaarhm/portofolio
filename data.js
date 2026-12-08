@@ -9,16 +9,18 @@ window.PROFILE = {
   photo: "images/foto-utama.jpg",
   photoAlt: "Tahta Raja Humami Mu In memakai setelan jas navy dan dasi biru, tangan bersilang, tersenyum",
   roles: ["Public Relations", "Event Management", "Public Speaking", "Leadership"],
-  summary: "Saya adalah lulusan baru dari program sertifikasi CCIT FTUI dan mahasiswa tingkat akhir Jurusan Teknologi Informasi di Asia e University. Meskipun latar belakang akademis saya adalah di bidang Teknologi Informasi, saya telah mengembangkan minat yang kuat dalam bidang komunikasi, kepemimpinan, dan pengembangan organisasi. Oleh karena itu, saya secara aktif berpartisipasi dalam berbagai organisasi dan komite kampus untuk meningkatkan keterampilan interpersonal saya, termasuk berbicara di depan umum, pemecahan masalah, kerja sama tim, dan kepemimpinan. Pengalaman-pengalaman ini memungkinkan saya untuk menggabungkan pengetahuan teknis saya dengan keterampilan komunikasi dan kolaborasi yang kuat guna berkontribusi secara efektif dalam lingkungan yang beragam",
+  summary: "Saya merupakan lulusan program sertifikasi CCIT FTUI dan mahasiswa tingkat akhir Teknologi Informasi di Asia e University. Memiliki ketertarikan besar pada bidang Public Relations dan Public Speaking, saya aktif terlibat dalam berbagai organisasi dan kepanitiaan untuk mengembangkan kemampuan komunikasi, kepemimpinan, kolaborasi, serta membangun relasi. Saya senantiasa tertarik untuk mengembangkan diri dan berkontribusi dalam membangun komunikasi serta hubungan yang positif dengan berbagai pihak.",
   contacts: [
     { label: "Email", value: "tahtarajahm@gmail.com", href: "mailto:tahtarajahm@gmail.com", copy: true },
-    { label: "LinkedIn", value: "linkedin.com/in/tahta-raja-9345b7270", href: "https://www.linkedin.com/in/tahta-raja-9345b7270/" }
+    { label: "LinkedIn", value: "linkedin.com/in/tahta-raja-9345b7270", href: "https://www.linkedin.com/in/tahta-raja-9345b7270/" },
+    { label: "No. WhatsApp", value: "082125914635", href: "https://wa.me/6282125914635?s=p" },
+  
   ]
 };
 
 /* bidang: "kehumasan" | "event" | "pembicara"  -> dipakai tombol saring di atas */
 window.ROWS = [
-  { id: "kerja", title: "Kehumasan & Pengalaman Kerja", tags: ["kehumasan"], tile: ["#7a0f1a", "#1c0509"] },
+  { id: "kerja", title: "Pengalaman Kerja", tags: ["kehumasan"], tile: ["#7a0f1a", "#1c0509"] },
   { id: "organisasi", title: "Kepanitiaan & Organisasi", tags: ["kehumasan", "event"], tile: ["#0f3b57", "#05131c"] },
   { id: "event", title: "Portofolio Event", tags: ["event"], tile: ["#5a1a52", "#16071a"] },
   { id: "pembicara", title: "Pembicara Undangan", tags: ["pembicara"], tile: ["#7a4a0a", "#1a0f03"] },
@@ -130,6 +132,23 @@ window.ITEMS = [
       { src: "images/ccit-squad-2.jpg", w: 840, h: 1120, alt: "Foto bersama peserta kegiatan CCIT Squad dari sudut atas", pos: "50% 30%" }
     ]
   },
+  {
+    id: "sydc-2025", row: "organisasi", mono: "CCIT",
+    title: "Salman Youth Dream Camp 2025", role: "Vice Project Officer",
+    place: "Depok", period: "Juni – Juli 2025",
+    description: "Kegiatan kunjungan kampus yang ditujukan bagi siswa SMA untuk memberikan gambaran mengenai kehidupan perkuliahan dan lingkungan akademik di Universitas Indonesia. Kegiatan ini diikuti oleh lebih dari 100 peserta yang berkesempatan mengikuti sesi berbagi pengalaman bersama mahasiswa UI mengenai perkuliahan, organisasi, dan kehidupan kampus, serta melakukan tur untuk mengenal berbagai fasilitas dan lingkungan Universitas Indonesia secara langsung.",
+    bullets: [
+      "Membantu mengoordinasikan lebih dari 100 peserta selama rangkaian kegiatan berlangsung.",
+      "Mendampingi dan mengarahkan peserta dalam mengikuti setiap sesi kegiatan.",
+      "Memberikan informasi serta membantu menangani kebutuhan dan kendala peserta selama kegiatan."
+    ],
+    skills: ["Event Coordination", "Public Relations", "Communication & Interpersonal Skills", "Teamwork & Collaboration"],
+    photos: [
+      { src: "images/sydc-2.jpg", w: 1400, h: 630, alt: "Foto Bersama peserta SYDC #", pos: "50% 60%" },
+      { src: "images/sydc-1.jpg", w: 840, h: 1120, alt: "Closing Statement Sebelum Kepulangan Peserta", pos: "50% 30%" },
+      { src: "images/sydc-3.jpg", w: 840, h: 1120, alt: "Foto Bersama Kelompok 1 di depan Gedung Rektorat UI", pos: "50% 30%" },
+    ]
+  },
 
   /* ---------- Portofolio event ---------- */
   {
@@ -220,7 +239,7 @@ window.ITEMS = [
     photos: []
   },
   {
-    id: "fajrul-2025", row: "pembicara", mono: "2025",
+    id: "fajrul-2025", row: "pembicara", mono: "2025", 
     title: "Fajrul Karim Student Orientation (MPLS)", role: "Invited Speaker",
     place: "Fajrul Karim", period: "2025",
     description: "Menyampaikan materi motivasi dan edukasi untuk mendorong siswa menghadapi tantangan baru dan terus berkembang.",
