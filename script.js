@@ -85,7 +85,7 @@
   ROWS.forEach(function (row) {
     var its = ITEMS.filter(function (i) { return i.row === row.id; });
     if (!its.length) return;
-    var sec = el("section", "row"); sec.setAttribute("aria-labelledby", "h-" + row.id);
+    var sec = el("section", "row"); sec.id = "sec-" + row.id; sec.setAttribute("aria-labelledby", "h-" + row.id);
     var h = el("h2", null, row.title); h.id = "h-" + row.id; sec.appendChild(h);
     var sc = el("div", "scroller");
     var track = el("div", "track");
@@ -111,22 +111,64 @@
     rowsHost.appendChild(sec); rowEls[row.id] = sec;
   });
 
-  /* ---------- penyaring ---------- */
-  var FILTERS = [["semua", "Semua"], ["kehumasan", "Kehumasan"], ["event", "Event"], ["pembicara", "Pembicara"]];
+  /* ---------- menu atas: klik langsung menggulir ke bagian ---------- */
+  var LABELS = { kerja: "Kehumasan", organisasi: "Organisasi", event: "Event", pembicara: "Pembicara", pendidikan: "Pendidikan", keahlian: "Keahlian" };
   var fbox = $("filters");
-  function applyFilter(f) {
-    ROWS.forEach(function (r) {
-      if (!rowEls[r.id]) return;
-      rowEls[r.id].hidden = !(f === "semua" || r.tags.indexOf(f) > -1);
+  var navItems = [{ label: "Beranda", target: $("beranda"), top: true }];
+  ROWS.forEach(function (r) { if (rowEls[r.id]) navItems.push({ label: LABELS[r.id] || r.title, target: rowEls[r.id] }); });
+  navItems.push({ label: "Kontak", target: $("kontak") });
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lockIdx = null, lastIdx = -1;
+  var links = navItems.map(function (it, i) {
+    var a = el("a", null, it.label); a.href = "#" + (it.target.id || "");
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      lockIdx = i; setActive(i);
+      var how = reduce ? "auto" : "smooth";
+      if (it.top) window.scrollTo({ top: 0, behavior: how });
+      else it.target.scrollIntoView({ behavior: how, block: "start" });
     });
-    [].forEach.call(fbox.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.f === f)); });
-  }
-  FILTERS.forEach(function (f) {
-    var b = el("button", null, f[1]); b.type = "button"; b.dataset.f = f[0];
-    b.addEventListener("click", function () { applyFilter(f[0]); });
-    fbox.appendChild(b);
+    fbox.appendChild(a); return a;
   });
-  applyFilter("semua");
+  function setActive(i) {
+    if (i === lastIdx) return; lastIdx = i;
+    links.forEach(function (a, k) { if (k === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    var fr = fbox.getBoundingClientRect(), lr = links[i].getBoundingClientRect();
+    if (lr.left < fr.left || lr.right > fr.right) fbox.scrollLeft += lr.left - fr.left - 16;
+  }
+  function spy() {
+    var idx = 0;
+    navItems.forEach(function (it, i) { if (it.target.getBoundingClientRect().top <= 140) idx = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = navItems.length - 1;
+    setActive(lockIdx !== null ? lockIdx : idx);
+  }
+  ["wheel", "touchmove", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { lockIdx = null; }, { passive: true }); });
+  var tick = false;
+  window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; spy(); }); } }, { passive: true });
+  window.addEventListener("resize", spy);
+  spy();
+
+  /* ---------- mode gelap / terang ---------- */
+  var root = document.documentElement, themeBtn = $("themeBtn");
+  var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
+  var SUN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+  function isLight() { var t = root.getAttribute("data-theme"); return t ? t === "light" : !!(mq && mq.matches); }
+  function paintTheme() {
+    var light = isLight();
+    themeBtn.innerHTML = light ? MOON : SUN;
+    themeBtn.setAttribute("aria-label", light ? "Ganti ke mode gelap" : "Ganti ke mode terang");
+    themeBtn.title = light ? "Mode gelap" : "Mode terang";
+  }
+  try { var saved = localStorage.getItem("tema"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch (e) {}
+  themeBtn.addEventListener("click", function () {
+    var next = isLight() ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("tema", next); } catch (e) {}
+    paintTheme();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", paintTheme);
+  paintTheme();
 
   /* ---------- modal ---------- */
   var modal = $("modal"), lb = $("lightbox"), lbImg = lb.querySelector("img");
@@ -258,16 +300,5 @@
   });
   $("finePrint").textContent = "© " + new Date().getFullYear() + " " + P.name + ".";
 
-  /* ---------- mode edit ---------- */
-  function editOn() { try { return localStorage.getItem("edit") === "1"; } catch (e) { return false; } }
-  function setEdit(v) {
-    try { localStorage.setItem("edit", v ? "1" : "0"); } catch (e) {}
-    document.body.classList.toggle("edit", v);
-    $("editToggle").textContent = v ? "Matikan mode edit" : "Mode edit";
-    $("editNote").hidden = !v;
-  }
-  $("editToggle").onclick = function () { setEdit(!document.body.classList.contains("edit")); };
-  setEdit(editOn() || location.hash === "#edit");
-
-  openDB().then(function () { ITEMS.forEach(function (i) { if (!i.photos.length) refreshThumb(i.id); }); });
+  
 })();
